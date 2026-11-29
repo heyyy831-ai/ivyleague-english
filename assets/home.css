@@ -1,0 +1,172 @@
+/* HOME ページ専用デザイン（Kanzen-Master / Basic-Grammar アプリと同じ配色・書体） */
+body.home {
+  --ink: #1E2A3A;
+  --muted: #4A5568;
+  --ink-3: #8A93A3;
+  --blue: #2B3F5C;
+  --blue-deep: #2B3F5C;
+  --blue-soft: #F8F5EE;
+  --line: #E2DCCF;
+  --paper: #FFFFFF;
+  --backdrop: #F4F1EA;
+  --wine: #9A2A20;
+  --orange: #C8693E;
+  --en: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --jp: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  font-family: var(--jp);
+  background: var(--backdrop);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* マストヘッド */
+.home .site-header {
+  padding: 0;
+  border-top: 0;
+  border-bottom: 3px solid var(--wine);
+  background: var(--paper);
+}
+.home .site-header > .wrap { width: min(100% - 2.5rem, 70rem); }
+.home .site-brand { margin: 0; padding: 30px 0 18px; }
+.home .mast-en {
+  margin: 0 0 6px;
+  font-family: var(--en);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .06em;
+  color: var(--wine);
+}
+.home .site-name {
+  display: inline-block;
+  font-family: var(--jp);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: clamp(26px, 4.6vw, 42px);
+  line-height: 1.25;
+  letter-spacing: .02em;
+}
+.home .site-description {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+}
+
+/* 著書の表紙（左へ流れ続ける帯） */
+.home .book-marquee {
+  overflow: hidden;
+  margin: 4px -1.25rem 22px;
+  padding: 6px 0 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.home .book-shelf {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: book-scroll 40s linear infinite;
+}
+.home .book-marquee:hover .book-shelf,
+.home .book-marquee:focus-within .book-shelf { animation-play-state: paused; }
+.home .book-shelf li { flex: none; width: 140px; margin-right: 18px; display: flex; align-items: flex-end; }
+.home .book-shelf a { display: block; width: 100%; border-radius: 4px; transition: transform .18s ease; }
+.home .book-shelf a:hover { transform: translateY(-4px); }
+.home .book-shelf img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .5);
+}
+@keyframes book-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .home .book-shelf { animation: none; }
+  .home .book-marquee { overflow-x: auto; }
+  .home .book-shelf li[aria-hidden="true"] { display: none; }
+  .home .book-shelf a { transition: none; }
+}
+
+/* メニュー（アプリと同じ丸いタブ） */
+.home .primary-nav {
+  margin: 0 -1.25rem;
+  padding: 8px 1.25rem;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(6px);
+}
+.home .site-header { position: relative; }
+.home .primary-nav ul {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.home .primary-nav li { flex: 0 0 auto; }
+.home .primary-nav a {
+  min-height: 0;
+  padding: 7px 16px;
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.home .primary-nav a:hover { background: var(--blue-soft); color: var(--ink); }
+.home .primary-nav a[aria-current="page"] { background: var(--blue-deep); color: #fff; }
+
+/* 本文とサイドバーをカードに */
+.home .site-layout { margin-block: 24px 40px; gap: 22px; }
+.home .main-panel, .home .sidebar {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.home .main-panel { padding: clamp(18px, 3.4vw, 36px); }
+.home .entry-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--en);
+  font-size: clamp(26px, 4vw, 34px);
+  color: var(--blue-deep);
+  letter-spacing: .04em;
+}
+.home .entry-title::before {
+  content: "";
+  width: 6px;
+  height: 1.05em;
+  border-radius: 3px;
+  background: var(--wine);
+}
+.home .entry-content { font-size: 15.5px; line-height: 1.95; }
+.home .entry-content h3 {
+  margin: 2em 0 .8em;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: 1.08rem;
+}
+.home .entry-content a { color: var(--blue); }
+.home .sidebar h3 { color: var(--wine); font-size: .95rem; }
+.home .sidebar .widget_recent_entries li a { color: var(--blue); }
+
+.home .site-footer { border-top: 3px solid var(--wine); }
+
+@media (max-width: 39rem) {
+  .home .site-header > .wrap { width: calc(100% - 1.35rem); }
+  .home .site-brand { padding: 18px 0 12px; }
+  .home .book-marquee { margin-inline: -.68rem; }
+  .home .book-shelf li { width: 96px; margin-right: 12px; }
+  .home .book-shelf { animation-duration: 30s; }
+  .home .primary-nav { margin: 0 -.68rem; padding: 6px .68rem; }
+  .home .primary-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .home .primary-nav a { padding: 6px 11px; font-size: 13px; white-space: nowrap; }
+}
