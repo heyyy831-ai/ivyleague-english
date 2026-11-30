@@ -84,3 +84,27 @@
  .prog .profile-head{grid-template-columns:1fr;text-align:center}
  .prog .profile-head img{max-width:280px;margin:0 auto}
 }
+
+/* 教育者の広場 */
+.prog .hub{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.prog .hub-card{position:relative;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:1.3rem 1.4rem 1.1rem;box-shadow:0 2px 10px -8px rgba(0,0,0,.3)}
+.prog .hub-card h3{margin:.1rem 0 .5rem 2.8rem;font-size:1.12rem;line-height:1.5;color:var(--ink);background:none;border:0;padding:0;text-align:left}
+.prog .hub-no{position:absolute;left:1.3rem;top:1.25rem;width:2.1rem;height:2.1rem;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.prog .hub-card p{font-size:.97rem;line-height:1.85;margin:0 0 .8rem}
+.prog .dl{list-style:none;padding:0;margin:0}
+.prog .dl li{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;margin:0 0 .45rem;border-radius:10px;background:#F8FAFC;font-size:.95rem;line-height:1.5}
+.prog .dl li a{font-weight:700}
+.prog .dl .soon{flex:none;font-size:.75rem;font-weight:700;color:#6B7280;background:#E5E7EB;border-radius:999px;padding:.1rem .6rem}
+.prog .dl .pdf{flex:none;font-size:.75rem;font-weight:700;color:#fff;background:#DC2626;border-radius:6px;padding:.1rem .45rem}
+.prog .dl .vid{flex:none;font-size:.75rem;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:.1rem .45rem}
+.prog .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:var(--accent-soft);border:1px solid #C9DDF2;border-radius:16px;padding:1.2rem 1.4rem;margin:2rem 0 0}
+.prog .cta p{margin:0;font-weight:700}
+.prog .cta a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.55rem 1.3rem}
+@media (max-width:760px){.prog .hub{grid-template-columns:1fr}}
+.prog .hub-card.wide{grid-column:1/-1}
+.prog .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.prog .video{margin:0}
+.prog .video video{display:block;width:100%;aspect-ratio:16/9;background:#111827;border-radius:12px}
+.prog .video figcaption{display:flex;flex-direction:column;gap:.1rem;text-align:left;margin-top:.5rem;font-size:.92rem;color:var(--ink)}
+.prog .video figcaption span{color:var(--sub);font-size:.82rem}
+@media (max-width:900px){.prog .videos{grid-template-columns:1fr}}
