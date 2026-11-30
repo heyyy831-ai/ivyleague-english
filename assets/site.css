@@ -135,7 +135,7 @@ a:hover { color: var(--blue-deep); }
 
 .site-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 1.35rem;
   margin-block: 1.4rem 2.2rem;
